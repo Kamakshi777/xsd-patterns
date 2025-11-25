@@ -1,0 +1,7 @@
+<setresponse xmlns="http://example.com/schema">
+  <tags>
+    <tag>xml</tag>
+    <tag>java</tag>
+    <tag>xml</tag> <!-- duplicate, should fail -->
+  </tags>
+</setresponse>

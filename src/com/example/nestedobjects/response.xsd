@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema 
+    xmlns:xs="http://www.w3.org/2001/XMLSchema"
+    xmlns:types="http://example.com/types"
+    targetNamespace="http://example.com/response"
+    xmlns="http://example.com/response"
+    elementFormDefault="qualified"
+    attributeFormDefault="unqualified">
+
+
+  <xs:import namespace="http://example.com/types" schemaLocation="types.xsd"/>
+
+
+  <xs:complexType name="ResponseType">
+    <xs:sequence>
+      <xs:element name="customer" type="types:CustomerType" minOccurs="0" maxOccurs="unbounded"/>
+      <xs:element name="order" type="types:OrderType" minOccurs="0" maxOccurs="unbounded"/>
+      <xs:any namespace="##other" minOccurs="0" maxOccurs="unbounded" processContents="lax"/>
+    </xs:sequence>
+    <xs:attribute name="version" type="xs:string" use="required"/>
+  </xs:complexType>
+
+  <xs:element name="response" type="ResponseType">
+    <xs:annotation>
+      <xs:documentation>
+        Root response element     
+      </xs:documentation>
+    </xs:annotation>
+  </xs:element>
+
+</xs:schema>

@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema
+    xmlns:xs="http://www.w3.org/2001/XMLSchema"
+    xmlns:tns="http://example.com/person"
+    targetNamespace="http://example.com/person"
+    elementFormDefault="qualified"
+    attributeFormDefault="unqualified">
+
+
+  <xs:element name="objectresponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="person" type="tns:PersonType"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  
+  
+  <xs:complexType name="PersonType">
+    <xs:sequence>
+      <xs:element name="name" type="tns:NameType"/>
+      <xs:element name="age" type="tns:AgeType"/>
+      <xs:element name="email" type="tns:EmailType"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:simpleType name="NameType">
+    <xs:restriction base="xs:string">
+      <xs:minLength value="1"/>
+      <xs:maxLength value="100"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+
+  <xs:simpleType name="AgeType">
+    <xs:restriction base="xs:integer">
+      <xs:minInclusive value="0"/>
+      <xs:maxInclusive value="150"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+
+  <xs:simpleType name="EmailType">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}"/>
+      <xs:minLength value="5"/>
+      <xs:maxLength value="100"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+</xs:schema>

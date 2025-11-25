@@ -1,0 +1,15 @@
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           targetNamespace="http://example.com/phone"
+           xmlns="http://example.com/phone"
+           elementFormDefault="qualified">
+
+  <xs:complexType name="PhoneNumberType" mixed="true">
+    <xs:sequence>
+      <xs:element name="number" type="xs:string"/>
+      <xs:element name="currentCarrier" type="xs:string"/>
+      <xs:element name="newCarrier" type="xs:string" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:element name="phoneNumber" type="PhoneNumberType"/>
+</xs:schema>

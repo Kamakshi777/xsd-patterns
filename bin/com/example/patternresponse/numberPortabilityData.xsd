@@ -1,0 +1,31 @@
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           targetNamespace="http://example.com/npdata"
+           xmlns:phone="http://example.com/phone"
+           xmlns:port="http://example.com/port"
+           xmlns="http://example.com/npdata"
+           elementFormDefault="qualified">
+
+  <xs:import namespace="http://example.com/phone" schemaLocation="phoneNumber.xsd"/>
+  <xs:import namespace="http://example.com/port" schemaLocation="portRequest.xsd"/>
+
+ <xs:element name="NumberPortabilityData">
+  <xs:complexType>
+    <xs:sequence>
+      <xs:element ref="phone:phoneNumber" maxOccurs="unbounded"/>
+      <xs:element ref="port:portRequest" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:key name="uniquePhoneNumber">
+    <xs:selector xpath="phoneNumber"/>
+    <xs:field xpath="number"/>
+  </xs:key>
+
+  <xs:keyref name="portRequestPhoneRef" refer="uniquePhoneNumber">
+    <xs:selector xpath="portRequest"/>
+    <xs:field xpath="phoneNumberRef"/>
+  </xs:keyref>
+</xs:element>
+
+
+</xs:schema>

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema 
+    xmlns:xs="http://www.w3.org/2001/XMLSchema"
+    xmlns:tns="http://example.com/schema"
+    targetNamespace="http://example.com/schema"
+    xmlns="http://example.com/schema"
+    elementFormDefault="qualified"
+    attributeFormDefault="unqualified">
+
+  <xs:element name="setresponse" type="tns:responsechild"> </xs:element>
+  
+  
+  <xs:complexType name="responsechild">
+      <xs:sequence>
+        <xs:element name="tags">
+         <xs:complexType>
+            <xs:sequence>
+              <xs:element name="tag" type="tns:TagType" maxOccurs="unbounded"/>
+            </xs:sequence>
+          </xs:complexType>
+          <xs:unique name="UniqueTagConstraint">
+            <xs:selector xpath="tns:tag"/>
+            <xs:field xpath="."/>
+          </xs:unique>
+        </xs:element>
+      </xs:sequence>
+    </xs:complexType>
+  
+  
+  
+  <xs:simpleType name="TagType">
+    <xs:restriction base="xs:string">
+      <xs:minLength value="1"/>
+      <xs:maxLength value="50"/>
+    </xs:restriction>
+  </xs:simpleType>
+ 
+
+</xs:schema>

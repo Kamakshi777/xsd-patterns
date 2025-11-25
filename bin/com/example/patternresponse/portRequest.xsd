@@ -1,0 +1,15 @@
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           targetNamespace="http://example.com/port"
+           xmlns="http://example.com/port"
+           elementFormDefault="qualified">
+
+  <xs:complexType name="PortRequestType">
+    <xs:sequence>
+      <xs:element name="requestId" type="xs:string"/>
+      <xs:element name="phoneNumberRef" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+
+
+  <xs:element name="portRequest" type="PortRequestType"/>
+</xs:schema>
